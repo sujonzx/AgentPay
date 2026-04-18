@@ -23,9 +23,139 @@ function FadeIn({ children, delay = 0, className = "", style = {} }: { children:
   );
 }
 
+function SvgIcon({ name, size = 16, color = "currentColor", className = "" }: { name: string; size?: number; color?: string; className?: string }) {
+  const common = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: color, strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, className };
+  switch (name) {
+    case "spark":
+      return (
+        <svg {...common}>
+          <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z" />
+          <path d="M12 1v2m0 18v2m11-11h-2M3 12H1m16.95 5.05l-1.4-1.4M6.45 6.45l-1.4-1.4m0 13.9l1.4-1.4M18.55 6.45l1.4-1.4" />
+        </svg>
+      );
+    case "play":
+      return (
+        <svg {...common}>
+          <path d="M8 5l11 7-11 7V5z" />
+        </svg>
+      );
+    case "chat":
+      return (
+        <svg {...common}>
+          <path d="M4 5h16v11H8l-4 4V5z" />
+        </svg>
+      );
+    case "close":
+      return (
+        <svg {...common}>
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="6" y1="18" x2="18" y2="6" />
+        </svg>
+      );
+    case "robot":
+      return (
+        <svg {...common}>
+          <rect x="6" y="7" width="12" height="10" rx="2" />
+          <path d="M8 7V5h8v2" />
+          <circle cx="9" cy="11" r="1" fill={color} stroke="none" />
+          <circle cx="15" cy="11" r="1" fill={color} stroke="none" />
+          <path d="M9 15h6" />
+        </svg>
+      );
+    case "check":
+      return (
+        <svg {...common}>
+          <path d="M5 13l4 4L19 7" />
+        </svg>
+      );
+    case "search":
+      return (
+        <svg {...common}>
+          <circle cx="11" cy="11" r="6" />
+          <path d="M17 17l4 4" />
+        </svg>
+      );
+    case "payment":
+      return (
+        <svg {...common}>
+          <rect x="3" y="7" width="18" height="10" rx="2" />
+          <path d="M3 11h18" />
+          <path d="M7 15h3" />
+        </svg>
+      );
+    case "globe":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="8" />
+          <path d="M4 12h16M12 4v16M7 7c3 3 6 3 9 0M7 17c3-3 6-3 9 0" />
+        </svg>
+      );
+    case "package":
+      return (
+        <svg {...common}>
+          <path d="M3 8l9-5 9 5v8l-9 5-9-5V8z" />
+          <path d="M12 3v18M3 8l9 5 9-5" />
+        </svg>
+      );
+    case "bolt":
+      return (
+        <svg {...common}>
+          <path d="M13 2L7 13h5l-1 9 8-11h-5l1-7z" />
+        </svg>
+      );
+    case "clipboard":
+      return (
+        <svg {...common}>
+          <path d="M8 3h8a2 2 0 0 1 2 2v2H6V5a2 2 0 0 1 2-2z" />
+          <rect x="6" y="7" width="12" height="14" rx="2" />
+        </svg>
+      );
+    case "shield":
+      return (
+        <svg {...common}>
+          <path d="M12 3l8 4v5c0 5-3.6 9.8-8 11-4.4-1.2-8-6-8-11V7l8-4z" />
+          <path d="M9.5 12.5l2 2 4-4" />
+        </svg>
+      );
+    case "key":
+      return (
+        <svg {...common}>
+          <circle cx="7" cy="17" r="3" />
+          <path d="M10 17h4l3-3" />
+          <path d="M17 14v-2" />
+        </svg>
+      );
+    case "analytics":
+      return (
+        <svg {...common}>
+          <path d="M6 19V9M12 19V5M18 19v-7" />
+          <path d="M4 9h4M10 5h4M16 12h4" />
+        </svg>
+      );
+    case "link":
+      return (
+        <svg {...common}>
+          <path d="M10 14a3 3 0 0 1 4.24 0l1.42 1.42a3 3 0 0 1-4.24 4.24l-1.42-1.42" />
+          <path d="M14 10a3 3 0 0 1-4.24 0L8.34 8.58a3 3 0 0 1 4.24-4.24l1.42 1.42" />
+        </svg>
+      );
+    case "plug":
+      return (
+        <svg {...common}>
+          <path d="M8 3h8v6a4 4 0 0 1-8 0V3z" />
+          <path d="M10 19v2m4-2v2" />
+          <path d="M10 11v4h4v-4" />
+        </svg>
+      );
+    default:
+      return <svg {...common} />;
+  }
+}
+
 function Badge({ children }: { children: React.ReactNode }) {
   return (
-    <span style={{ background: "rgba(99,102,241,0.18)", border: "1px solid rgba(99,102,241,0.4)", color: "#a5b4fc", borderRadius: 999, padding: "4px 14px", fontSize: 13, fontWeight: 600, letterSpacing: 0.4 }}>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(99,102,241,0.18)", border: "1px solid rgba(99,102,241,0.4)", color: "#a5b4fc", borderRadius: 999, padding: "4px 14px", fontSize: 13, fontWeight: 600, letterSpacing: 0.4 }}>
+      <SvgIcon name="spark" size={12} color="#a5b4fc" />
       {children}
     </span>
   );
@@ -44,13 +174,13 @@ function GlassCard({ children, style = {}, className = "", onMouseEnter, onMouse
 function Dashboard() {
   const lines = [
     { t: 0,    txt: "$ agent.create({ name: 'WeatherBot', budget: '1 USDC' })", c: "#a5b4fc" },
-    { t: 800,  txt: "✓ Agent created  [0x4f3a...c12e]", c: "#34d399" },
+    { t: 800,  txt: "✔ Agent created  [0x4f3a...c12e]", c: "#34d399" },
     { t: 1600, txt: "$ agent.run('Get weather in Dhaka')", c: "#a5b4fc" },
-    { t: 2400, txt: "⟳ Routing to OpenWeatherMap API…", c: "#fbbf24" },
-    { t: 3100, txt: "⟳ Signing micropayment  $0.0100 USDC…", c: "#fbbf24" },
-    { t: 3900, txt: "✓ Payment confirmed  [tx: 0x8b2d…]", c: "#34d399" },
-    { t: 4600, txt: '✓ Result: { city:"Dhaka", temp:"32°C", sky:"Partly cloudy" }', c: "#34d399" },
-    { t: 5400, txt: "● Agent idle — budget remaining: 0.99 USDC", c: "#94a3b8" },
+    { t: 2400, txt: "→ Routing to OpenWeatherMap API…", c: "#fbbf24" },
+    { t: 3100, txt: "→ Signing micropayment  $0.0100 USDC…", c: "#fbbf24" },
+    { t: 3900, txt: "✔ Payment confirmed  [tx: 0x8b2d…]", c: "#34d399" },
+    { t: 4600, txt: '✔ Result: { city:"Dhaka", temp:"32°C", sky:"Partly cloudy" }', c: "#34d399" },
+    { t: 5400, txt: "• Agent idle — budget remaining: 0.99 USDC", c: "#94a3b8" },
   ];
   const [shown, setShown] = useState(0);
   const [running, setRunning] = useState(false);
@@ -67,8 +197,8 @@ function Dashboard() {
       <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "12px 18px", borderBottom: "1px solid rgba(255,255,255,0.07)", background: "rgba(0,0,0,0.2)" }}>
         {["#f87171","#fbbf24","#34d399"].map(c => <div key={c} style={{ width: 11, height: 11, borderRadius: "50%", background: c }} />)}
         <span style={{ marginLeft: 8, fontSize: 12, color: "#64748b", fontFamily: "monospace" }}>agentpay — terminal</span>
-        <button onClick={run} disabled={running} style={{ marginLeft: "auto", background: running ? "rgba(99,102,241,0.3)" : "rgba(99,102,241,0.9)", color: "#fff", border: "none", borderRadius: 8, padding: "5px 14px", fontSize: 12, fontWeight: 700, cursor: running ? "not-allowed" : "pointer", transition: "background 0.2s" }}>
-          {running ? "Running…" : "▶ Run Demo"}
+        <button onClick={run} disabled={running} style={{ marginLeft: "auto", background: running ? "rgba(99,102,241,0.3)" : "rgba(99,102,241,0.9)", color: "#fff", border: "none", borderRadius: 8, padding: "5px 14px", fontSize: 12, fontWeight: 700, cursor: running ? "not-allowed" : "pointer", transition: "background 0.2s", display: "inline-flex", alignItems: "center", gap: 8 }}>
+          {running ? "Running…" : <><SvgIcon name="play" size={12} color="#fff" />Run Demo</>}
         </button>
       </div>
       {/* terminal body */}
@@ -111,7 +241,7 @@ function Hero() {
       <div style={{ position: "absolute", top: "15%", left: "20%", width: 420, height: 420, borderRadius: "50%", background: "radial-gradient(circle, rgba(99,102,241,0.18) 0%, transparent 70%)", filter: "blur(40px)", pointerEvents: "none" }} />
       <div style={{ position: "absolute", top: "30%", right: "15%", width: 320, height: 320, borderRadius: "50%", background: "radial-gradient(circle, rgba(168,85,247,0.14) 0%, transparent 70%)", filter: "blur(40px)", pointerEvents: "none" }} />
 
-      <FadeIn delay={0}><Badge>✦ Powered by USDC · Stablecoin Payments</Badge></FadeIn>
+      <FadeIn delay={0}><Badge>Powered by USDC · Stablecoin Payments</Badge></FadeIn>
       <FadeIn delay={0.1}>
         <h1 style={{ fontSize: "clamp(2.4rem, 6vw, 4.2rem)", fontWeight: 800, lineHeight: 1.12, margin: "28px 0 22px", maxWidth: 780, background: "linear-gradient(135deg, #e2e8f0 30%, #a5b4fc 70%, #c084fc 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
           AI Agents That Can Pay and Execute Tasks
@@ -145,9 +275,9 @@ function Hero() {
 
 function HowItWorks() {
   const steps = [
-    { n: "01", icon: "🤖", title: "Create Agent", desc: "Spin up an autonomous agent in seconds. Set a name, assign a USDC budget, and configure permissions." },
-    { n: "02", icon: "📋", title: "Assign Task", desc: "Give your agent a plain-English task. It understands context and figures out which APIs to call." },
-    { n: "03", icon: "⚡", title: "Agent Pays & Executes", desc: "The agent signs a micropayment in USDC, calls the API, and returns verified results — all in under 2 seconds." },
+    { n: "01", icon: "robot", title: "Create Agent", desc: "Spin up an autonomous agent in seconds. Set a name, assign a USDC budget, and configure permissions." },
+    { n: "02", icon: "clipboard", title: "Assign Task", desc: "Give your agent a plain-English task. It understands context and figures out which APIs to call." },
+    { n: "03", icon: "bolt", title: "Agent Pays & Executes", desc: "The agent signs a micropayment in USDC, calls the API, and returns verified results — all in under 2 seconds." },
   ];
   return (
     <section id="How It Works" style={{ padding: "100px 24px", maxWidth: 1100, margin: "0 auto" }}>
@@ -161,7 +291,7 @@ function HowItWorks() {
           <FadeIn key={n} delay={i * 0.12}>
             <GlassCard style={{ padding: 32, height: "100%" }}>
               <div style={{ fontSize: 12, fontWeight: 700, color: "#6366f1", letterSpacing: 2, marginBottom: 16 }}>STEP {n}</div>
-              <div style={{ fontSize: 38, marginBottom: 14 }}>{icon}</div>
+              <div style={{ fontSize: 38, marginBottom: 14 }}><SvgIcon name={icon} size={38} color="#a5b4fc" /></div>
               <h3 style={{ fontSize: 20, fontWeight: 700, color: "#e2e8f0", marginBottom: 10 }}>{title}</h3>
               <p style={{ color: "#94a3b8", lineHeight: 1.75, fontSize: 14.5 }}>{desc}</p>
             </GlassCard>
@@ -213,13 +343,13 @@ function InteractiveDemo() {
     const api = getApiName(t);
     const result = getMockResult(t);
     return [
-      { delay: 0,    icon: "🧠", label: "Thinking…",                     color: "#a5b4fc", type: "info" },
-      { delay: 900,  icon: "🔍", label: `Found API — ${api}`,            color: "#fbbf24", type: "info" },
-      { delay: 1800, icon: "💸", label: "Sending payment — $0.0100 USDC", color: "#fbbf24", type: "info" },
-      { delay: 2700, icon: "✅", label: "Payment confirmed [tx: 0x9c1f…]",color: "#34d399", type: "success" },
-      { delay: 3500, icon: "🌐", label: `Calling ${api}…`,               color: "#a5b4fc", type: "info" },
-      { delay: 4400, icon: "📦", label: "Parsing response…",             color: "#a5b4fc", type: "info" },
-      { delay: 5100, icon: "🎉", label: `Result: ${result}`,             color: "#34d399", type: "result" },
+      { delay: 0,    icon: "robot", label: "Thinking…",                     color: "#a5b4fc", type: "info" },
+      { delay: 900,  icon: "search", label: `Found API — ${api}`,            color: "#fbbf24", type: "info" },
+      { delay: 1800, icon: "payment", label: "Sending payment — $0.0100 USDC", color: "#fbbf24", type: "info" },
+      { delay: 2700, icon: "check", label: "Payment confirmed [tx: 0x9c1f…]", color: "#34d399", type: "success" },
+      { delay: 3500, icon: "globe", label: `Calling ${api}…`,               color: "#a5b4fc", type: "info" },
+      { delay: 4400, icon: "package", label: "Parsing response…",             color: "#a5b4fc", type: "info" },
+      { delay: 5100, icon: "check", label: `Result: ${result}`,             color: "#34d399", type: "result" },
     ];
   }
 
@@ -270,15 +400,15 @@ function InteractiveDemo() {
           <div style={{ flex: 1, display: "flex", alignItems: "center", background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 12, padding: "0 16px", gap: 10, transition: "border-color 0.2s" }}
             onFocusCapture={e => e.currentTarget.style.borderColor = "rgba(99,102,241,0.6)"}
             onBlurCapture={e => e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"}>
-            <span style={{ fontSize: 16 }}>💬</span>
+            <SvgIcon name="chat" size={18} color="#a5b4fc" />
             <input value={task} onChange={e => { setTask(e.target.value); setLogs([]); setDone(false); }} onKeyDown={handleKey}
               placeholder="Describe your task… e.g. 'Get weather in Tokyo'"
               style={{ flex: 1, background: "none", border: "none", outline: "none", color: "#e2e8f0", fontSize: 14, padding: "14px 0", fontFamily: "inherit" }} />
-            {task && <button onClick={() => { setTask(""); setLogs([]); setDone(false); }} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 16, padding: 0 }}>✕</button>}
+            {task && <button onClick={() => { setTask(""); setLogs([]); setDone(false); }} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", padding: 0, display: "inline-flex", alignItems: "center", justifyContent: "center" }}><SvgIcon name="close" size={18} color="#475569" /></button>}
           </div>
           <button onClick={runAgent} disabled={running || !task.trim()}
-            style={{ background: running ? "rgba(99,102,241,0.4)" : "linear-gradient(135deg,#6366f1,#8b5cf6)", color: "#fff", border: "none", borderRadius: 12, padding: "0 24px", fontSize: 14, fontWeight: 700, cursor: running ? "not-allowed" : "pointer", whiteSpace: "nowrap", boxShadow: running ? "none" : "0 4px 20px rgba(99,102,241,0.4)", transition: "all 0.2s", minWidth: 120 }}>
-            {running ? <span style={{ display: "flex", alignItems: "center", gap: 8 }}><Spinner />Running</span> : "▶ Run Agent"}
+            style={{ background: running ? "rgba(99,102,241,0.4)" : "linear-gradient(135deg,#6366f1,#8b5cf6)", color: "#fff", border: "none", borderRadius: 12, padding: "0 24px", fontSize: 14, fontWeight: 700, cursor: running ? "not-allowed" : "pointer", whiteSpace: "nowrap", boxShadow: running ? "none" : "0 4px 20px rgba(99,102,241,0.4)", transition: "all 0.2s", minWidth: 120, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+            {running ? <span style={{ display: "flex", alignItems: "center", gap: 8 }}><Spinner />Running</span> : <><SvgIcon name="play" size={14} color="#fff" />Run Agent</>}
           </button>
         </div>
 
@@ -286,13 +416,13 @@ function InteractiveDemo() {
         <div ref={logRef} style={{ background: "rgba(0,0,0,0.35)", borderRadius: 14, border: "1px solid rgba(255,255,255,0.07)", minHeight: 220, maxHeight: 280, overflowY: "auto", padding: logs.length ? "12px 0" : 0, fontFamily: "monospace", fontSize: 13, scrollBehavior: "smooth", display: "flex", flexDirection: "column", justifyContent: logs.length ? "flex-start" : "center" }}>
           {logs.length === 0 && !running ? (
             <div style={{ textAlign: "center", color: "#334155", padding: 24 }}>
-              <div style={{ fontSize: 32, marginBottom: 10 }}>🤖</div>
+              <div style={{ fontSize: 32, marginBottom: 10 }}><SvgIcon name="robot" size={32} color="#6366f1" /></div>
               <div style={{ fontSize: 13 }}>Enter a task and hit <strong style={{ color: "#6366f1" }}>Run Agent</strong> to begin</div>
             </div>
           ) : (
             logs.map(({ id, icon, label, color, type }) => (
               <div key={id} style={{ display: "flex", alignItems: "flex-start", gap: 12, padding: "8px 18px", animation: "fadeSlide 0.35s ease", borderLeft: type === "result" ? "3px solid #34d399" : type === "success" ? "3px solid #34d399" : "3px solid transparent", background: type === "result" ? "rgba(52,211,153,0.05)" : "transparent" }}>
-                <span style={{ fontSize: 15, marginTop: 1, flexShrink: 0 }}>{icon}</span>
+                <span style={{ fontSize: 15, marginTop: 1, flexShrink: 0 }}><SvgIcon name={icon} size={16} color={color} /></span>
                 <div style={{ flex: 1 }}>
                   <span style={{ color, lineHeight: 1.6, wordBreak: "break-word" }}>{label}</span>
                   {type === "result" && (
@@ -315,12 +445,19 @@ function InteractiveDemo() {
         {/* cost estimate bar */}
         {logs.length > 0 && (
           <div style={{ marginTop: 14, display: "flex", gap: 20, flexWrap: "wrap" }}>
-            {[["Steps", logs.length + (running ? "…" : "")],["Cost","$0.0100 USDC"],["Latency", done ? "~5.2s" : "…"],["Status", done ? "✅ Success" : "⟳ Running"]].map(([k,v]) => (
-              <div key={k} style={{ flex: 1, minWidth: 90, background: "rgba(255,255,255,0.03)", borderRadius: 10, padding: "10px 14px", border: "1px solid rgba(255,255,255,0.06)" }}>
+            {[["Steps", logs.length + (running ? "…" : "")],["Cost","$0.0100 USDC"],["Latency", done ? "~5.2s" : "…"],["Status", null as React.ReactNode]].map(([k,v]) => {
+              const content = k === "Status"
+                ? done
+                  ? <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><SvgIcon name="check" size={14} color="#34d399" />Success</span>
+                  : <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><SvgIcon name="search" size={14} color="#fbbf24" />Running</span>
+                : v;
+              return (
+                <div key={String(k)} style={{ flex: 1, minWidth: 90, background: "rgba(255,255,255,0.03)", borderRadius: 10, padding: "10px 14px", border: "1px solid rgba(255,255,255,0.06)" }}>
                 <div style={{ fontSize: 10, color: "#475569", fontWeight: 700, marginBottom: 3 }}>{k}</div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: "#e2e8f0" }}>{v}</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: "#e2e8f0" }}>{content}</div>
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
@@ -349,12 +486,12 @@ function DemoSection() {
 
 function Features() {
   const feats = [
-    { icon: "⚡", title: "Instant Stablecoin Payments", desc: "Pay any API with USDC in milliseconds. No banks, no delays, no FX risk — just programmable money.", tag: "Payments" },
-    { icon: "🧠", title: "Autonomous Execution", desc: "Agents understand natural language tasks, choose the right tools, and execute end-to-end without human input.", tag: "AI" },
-    { icon: "🪙", title: "Micropayments", desc: "Pay fractions of a cent per call. AgentPay routes stablecoin micropayments efficiently with near-zero fees.", tag: "Efficiency" },
-    { icon: "🔗", title: "API Marketplace", desc: "Browse a growing registry of payable APIs. Weather, data, AI, compute — all accessible with one agent.", tag: "Ecosystem" },
-    { icon: "📊", title: "Real-time Analytics", desc: "Track every payment and task execution in a live dashboard. Full audit trail, always.", tag: "Observability" },
-    { icon: "🔌", title: "Easy Integration", desc: "A single SDK call is all it takes. Works with any stack — Python, Node, or REST.", tag: "Developer" },
+    { icon: "bolt", title: "Instant Stablecoin Payments", desc: "Pay any API with USDC in milliseconds. No banks, no delays, no FX risk — just programmable money.", tag: "Payments" },
+    { icon: "robot", title: "Autonomous Execution", desc: "Agents understand natural language tasks, choose the right tools, and execute end-to-end without human input.", tag: "AI" },
+    { icon: "payment", title: "Micropayments", desc: "Pay fractions of a cent per call. AgentPay routes stablecoin micropayments efficiently with near-zero fees.", tag: "Efficiency" },
+    { icon: "link", title: "API Marketplace", desc: "Browse a growing registry of payable APIs. Weather, data, AI, compute — all accessible with one agent.", tag: "Ecosystem" },
+    { icon: "analytics", title: "Real-time Analytics", desc: "Track every payment and task execution in a live dashboard. Full audit trail, always.", tag: "Observability" },
+    { icon: "plug", title: "Easy Integration", desc: "A single SDK call is all it takes. Works with any stack — Python, Node, or REST.", tag: "Developer" },
   ];
   return (
     <section id="Features" style={{ padding: "100px 24px", maxWidth: 1100, margin: "0 auto" }}>
@@ -370,7 +507,7 @@ function Features() {
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(99,102,241,0.4)"; (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)"; }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.09)"; (e.currentTarget as HTMLElement).style.transform = ""; }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
-                <span style={{ fontSize: 32 }}>{icon}</span>
+                <span style={{ fontSize: 32, display: "inline-flex" }}><SvgIcon name={icon} size={32} color="#a5b4fc" /></span>
                 <span style={{ fontSize: 11, fontWeight: 700, color: "#6366f1", background: "rgba(99,102,241,0.1)", borderRadius: 6, padding: "3px 9px" }}>{tag}</span>
               </div>
               <h3 style={{ fontSize: 17, fontWeight: 700, color: "#e2e8f0", marginBottom: 8 }}>{title}</h3>
@@ -385,9 +522,9 @@ function Features() {
 
 function Security() {
   const items = [
-    { icon: "🛡️", title: "Spending Limits", desc: "Set hard caps per agent, per task, or per time window. Agents can never exceed their allocated budget — enforced on-chain." },
-    { icon: "🔑", title: "Wallet Ownership", desc: "You hold the keys. AgentPay never custodies your funds. Agents sign transactions on your behalf using delegated signing." },
-    { icon: "🔍", title: "Transparent Transactions", desc: "Every payment is recorded on a public ledger. Inspect any transaction, at any time, with full cryptographic proof." },
+    { icon: "shield", title: "Spending Limits", desc: "Set hard caps per agent, per task, or per time window. Agents can never exceed their allocated budget — enforced on-chain." },
+    { icon: "key", title: "Wallet Ownership", desc: "You hold the keys. AgentPay never custodies your funds. Agents sign transactions on your behalf using delegated signing." },
+    { icon: "search", title: "Transparent Transactions", desc: "Every payment is recorded on a public ledger. Inspect any transaction, at any time, with full cryptographic proof." },
   ];
   return (
     <section id="Security" style={{ padding: "100px 24px", maxWidth: 1100, margin: "0 auto" }}>
